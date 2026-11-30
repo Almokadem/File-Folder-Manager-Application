@@ -22,6 +22,11 @@ namespace OS_project
         {
             InitializeComponent();
         }
+
+        private void MainForm_Load(object sender, EventArgs e)
+        {
+
+        }
     }
     class FileOperations
     {
@@ -30,15 +35,19 @@ namespace OS_project
             if (File.Exists(path))
             {
                 MessageBox.Show("File already exists.");
+                return;  //stops the method from running
             }
 
-            File.Create(path);
+            FileStream fs = File.Create(path);
+            fs.Close();
+
         }
         public void DeleteFile(string path)
         {
             if (!File.Exists(path))
             {
                 MessageBox.Show("File not found!");
+                return;  //stops the method from running
             }
          
             File.Delete(path);
@@ -88,18 +97,19 @@ namespace OS_project
         }
         public void DisplayFileDetails(string path)  
         {
-            DirectoryInfo dirInfo = new DirectoryInfo(path);  //path here is the path of folder (like @"C:\\Windows")
-            FileInfo[] files = dirInfo.GetFiles();
-
-            string details = "";
-            foreach (FileInfo file in files)
+            if (!File.Exists(path))
             {
-                details += "name: " + file.Name + "\n";
-                details += "size: " + file.Length + "\n";
-                details += "last accessed at: " + file.LastAccessTime.ToString() + "\n";
-                details += "last written at: " + file.LastWriteTime.ToString() + "\n";
+                MessageBox.Show("File not found!");
+                return;
             }
-            MessageBox.Show(details);
+
+            FileInfo files = new FileInfo(path);
+
+            string details = "";           
+            details += "name: " + files.Name + "\n";
+            details += "size: " + files.Length + "\n";
+            details += "last accessed at: " + files.LastAccessTime.ToString() + "\n";
+            details += "last written at: " + files.LastWriteTime.ToString() + "\n";         
         }
     }
     class FolderOperations
@@ -108,7 +118,8 @@ namespace OS_project
         {
             if (Directory.Exists(path))
             {
-                MessageBox.Show("File already exists.");
+                MessageBox.Show("Folder already exists.");
+                return;
             }
 
             Directory.CreateDirectory(path);
@@ -117,20 +128,39 @@ namespace OS_project
         {
             if (!Directory.Exists(path))
             {
-                MessageBox.Show("File not found!");
+                MessageBox.Show("Folder not found!");
+                return;
             }
 
             Directory.Delete(path,recursive);   //deletes folder (recursive false -> Only deletes an empty folder, recursive true -> Deletes the folder and its contents)
         }
         public void OpenFolder(string path)
         {
+            if (!Directory.Exists(path))
+            {
+                MessageBox.Show("Folder not found!");
+                return;
+            }
 
+            System.Diagnostics.Process.Start("explorer.exe", path);
         }
         public void DisplayFolderDetails(string path)   
         {
-            DirectoryInfo dirInfo = new DirectoryInfo(path);  //path here is the path of folder (like @"C:\\Windows")
-            string details = "fullname of directory is: " + dirInfo.Name + "\n" + "last access time: " + dirInfo.LastAccessTime.ToString() + "\n" ;
-            MessageBox.Show(details);            
+            if (!Directory.Exists(path))
+            {
+                MessageBox.Show("Folder not found!");
+                return;
+            }
+
+            DirectoryInfo dirInfo = new DirectoryInfo(path);
+
+            string details =
+                "Full name: " + dirInfo.FullName + "\n" +
+                "Creation time: " + dirInfo.CreationTime + "\n" +
+                "Last access time: " + dirInfo.LastAccessTime + "\n" +
+                "Last modified: " + dirInfo.LastWriteTime;
+
+            MessageBox.Show(details);
         }
     }
     class DriveOperations
@@ -149,9 +179,11 @@ namespace OS_project
     }
     class LogManager
     {
+        string[] logs = new string[100];
+
         public void ClearLog()
         {
-
+            Array.Clear(logs, 0, logs.Length);
         }
     }
 }
