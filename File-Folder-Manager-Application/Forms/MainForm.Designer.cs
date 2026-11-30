@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            button1 = new Button();
             btnSearch = new Button();
             btnBrowse = new Button();
             txtSearch = new TextBox();
@@ -63,6 +64,9 @@
             btnCopyMove = new Button();
             btnRead = new Button();
             btnCreateFolder = new Button();
+            lblCreate = new Label();
+            lblDelete = new Label();
+            lblOpen = new Label();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             pnlBottom.SuspendLayout();
@@ -75,6 +79,7 @@
             // 
             // panel1
             // 
+            panel1.Controls.Add(button1);
             panel1.Controls.Add(btnSearch);
             panel1.Controls.Add(btnBrowse);
             panel1.Controls.Add(txtSearch);
@@ -86,6 +91,20 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(1182, 115);
             panel1.TabIndex = 0;
+            // 
+            // button1
+            // 
+            button1.BackColor = Color.DarkSlateGray;
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.Font = new Font("Segoe UI", 12.16366F);
+            button1.ForeColor = Color.Goldenrod;
+            button1.Location = new Point(12, 12);
+            button1.Name = "button1";
+            button1.Size = new Size(30, 30);
+            button1.TabIndex = 3;
+            button1.Text = "★";
+            button1.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click;
             // 
             // btnSearch
             // 
@@ -303,6 +322,9 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(lblOpen);
+            groupBox1.Controls.Add(lblDelete);
+            groupBox1.Controls.Add(lblCreate);
             groupBox1.Controls.Add(pbOperation);
             groupBox1.Controls.Add(lblThreadInfo);
             groupBox1.Location = new Point(6, 347);
@@ -418,6 +440,36 @@
             btnCreateFolder.UseVisualStyleBackColor = true;
             btnCreateFolder.Click += btnCreateFolder_Click;
             // 
+            // lblCreate
+            // 
+            lblCreate.AutoSize = true;
+            lblCreate.Location = new Point(9, 140);
+            lblCreate.Name = "lblCreate";
+            lblCreate.Size = new Size(72, 19);
+            lblCreate.TabIndex = 2;
+            lblCreate.Text = "Created: 0";
+            lblCreate.Click += lblCounters_Click;
+            // 
+            // lblDelete
+            // 
+            lblDelete.AutoSize = true;
+            lblDelete.Location = new Point(10, 168);
+            lblDelete.Name = "lblDelete";
+            lblDelete.Size = new Size(71, 19);
+            lblDelete.TabIndex = 3;
+            lblDelete.Text = "Deleted: 0";
+            lblDelete.Click += lblDelete_Click;
+            // 
+            // lblOpen
+            // 
+            lblOpen.AutoSize = true;
+            lblOpen.Location = new Point(8, 196);
+            lblOpen.Name = "lblOpen";
+            lblOpen.Size = new Size(73, 19);
+            lblOpen.TabIndex = 4;
+            lblOpen.Text = "Opened: 0";
+            lblOpen.Click += lblOpen_Click;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 19F);
@@ -439,6 +491,7 @@
             grpQuickAccess.ResumeLayout(false);
             grpOperations.ResumeLayout(false);
             groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
 
@@ -481,6 +534,10 @@
         private Label lblThreadInfo;
         private Label lblFileDetails;
         private ListBox lstQuickAccess;
+        private Button button1;
+        private Label lblCreate;
+        private Label lblOpen;
+        private Label lblDelete;
     }
 }
 

@@ -15,6 +15,18 @@ namespace File_Folder_Manager_Application.Forms
 {
     public partial class MainForm : Form
     {
+        int createCount = 0;
+        int deleteCount = 0;
+        int openCount = 0;
+
+        private void UpdateCounters()
+        {
+            lblCreate.Text = "Created: " + createCount;
+            lblDelete.Text = "Deleted: " + deleteCount;
+            lblOpen.Text = "Opened: " + openCount;
+        }
+
+
 
         public MainForm()
         {
@@ -268,6 +280,8 @@ namespace File_Folder_Manager_Application.Forms
                 try
                 {
                     Process.Start(new ProcessStartInfo(fullPath) { UseShellExecute = true });
+                    openCount++;
+                    UpdateCounters();
                     LogMessage($"Opened file: {Path.GetFileName(fullPath)}", Color.DarkBlue);
                 }
                 catch (Exception ex)
@@ -290,7 +304,7 @@ namespace File_Folder_Manager_Application.Forms
             if (_statusResetTimer == null)
             {
                 _statusResetTimer = new System.Windows.Forms.Timer();
-                _statusResetTimer.Interval = 1200; 
+                _statusResetTimer.Interval = 1200;
                 _statusResetTimer.Tick += (s, e) =>
                 {
                     _statusResetTimer.Stop();
@@ -358,6 +372,9 @@ namespace File_Folder_Manager_Application.Forms
                 }
 
                 File.WriteAllText(fullPath, "");
+                createCount++; 
+                UpdateCounters();
+
                 LogMessage($"Created file: {fileName}", Color.Green);
                 LoadDirectory(txtPath.Text);
                 UpdateStatus("Idle", 100);
@@ -387,6 +404,9 @@ namespace File_Folder_Manager_Application.Forms
                 }
 
                 Directory.CreateDirectory(fullPath);
+                createCount++; // هنا
+                UpdateCounters();
+
                 LogMessage($"Created folder: {folderName}", Color.Green);
                 LoadDirectory(txtPath.Text);
                 UpdateStatus("Idle", 100);
@@ -420,6 +440,9 @@ namespace File_Folder_Manager_Application.Forms
                 else if (File.Exists(fullPath))
                     File.Delete(fullPath);
 
+                deleteCount++; //هنا
+                UpdateCounters();
+
                 LogMessage($"Deleted: {name}", Color.DarkOrange);
                 LoadDirectory(txtPath.Text);
                 UpdateStatus("Idle", 100);
@@ -430,7 +453,6 @@ namespace File_Folder_Manager_Application.Forms
                 UpdateStatus("Idle", 0);
             }
         }
-
         private void btnRead_Click(object sender, EventArgs e)
         {
             if (lvFiles.SelectedItems.Count == 0)
@@ -570,8 +592,39 @@ namespace File_Folder_Manager_Application.Forms
 
         private void btnClearLog_Click(object sender, EventArgs e)
         {
+            createCount = 0;
+            deleteCount = 0;
+            openCount = 0;
+            UpdateCounters();
             rtbLog.Clear();
             UpdateStatus("Idle", 0);
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            string teamInfo = "فريق العمل :\n\n" +
+                  "1.\n" +
+                  "2.\n" +
+                  "3.\n" +
+                  "4.\n" +
+                  "5.\n";
+
+            MessageBox.Show(teamInfo, "حول المشروع (About)", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void lblCounters_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblDelete_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblOpen_Click(object sender, EventArgs e)
+        {
+
         }
     }
 
