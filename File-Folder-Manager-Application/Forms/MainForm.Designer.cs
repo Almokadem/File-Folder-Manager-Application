@@ -32,13 +32,12 @@
             // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(8F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 562);
+            ClientSize = new Size(800, 534);
             Margin = new Padding(3, 4, 3, 4);
             Name = "MainForm";
             Text = "Form1";
-            Load += MainForm_Load;
             ResumeLayout(false);
 
         }
