@@ -12,13 +12,13 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 
 namespace OS_project
 {
-    public partial class Form1 : Form
+    public partial class MainForm : Form
     {
         FileOperations fileOps = new FileOperations();
         FolderOperations folderOps = new FolderOperations();
         DriveOperations driveOps = new DriveOperations();
         LogManager logManager = new LogManager();
-        public Form1()
+        public MainForm()
         {
             InitializeComponent();
         }
