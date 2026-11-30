@@ -278,6 +278,8 @@ namespace File_Folder_Manager_Application.Forms
         }
 
 
+        private System.Windows.Forms.Timer _statusResetTimer;
+
         private void UpdateStatus(string statusText, int progressValue)
         {
             if (InvokeRequired)
@@ -285,9 +287,29 @@ namespace File_Folder_Manager_Application.Forms
                 Invoke(new Action(() => UpdateStatus(statusText, progressValue)));
                 return;
             }
+            if (_statusResetTimer == null)
+            {
+                _statusResetTimer = new System.Windows.Forms.Timer();
+                _statusResetTimer.Interval = 1200; 
+                _statusResetTimer.Tick += (s, e) =>
+                {
+                    _statusResetTimer.Stop();
+                    lblThreadInfo.Text = "Running in: Idle";
+                    pbOperation.Value = 0;
+                };
+            }
+            _statusResetTimer.Stop();
 
-            lblThreadInfo.Text = $"Running in: {statusText}";
-            pbOperation.Value = Math.Min(100, Math.Max(0, progressValue));
+            if (statusText == "Idle" && progressValue == 100)
+            {
+                pbOperation.Value = 100;
+                _statusResetTimer.Start();
+            }
+            else
+            {
+                lblThreadInfo.Text = $"Running in: {statusText}";
+                pbOperation.Value = Math.Min(100, Math.Max(0, progressValue));
+            }
         }
 
         private string ShowInputDialog(string title, string promptText, string defaultValue = "")

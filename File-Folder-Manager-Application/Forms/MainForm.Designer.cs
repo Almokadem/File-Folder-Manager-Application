@@ -39,6 +39,7 @@
             panel2 = new Panel();
             pnlBottom = new Panel();
             grpLog = new GroupBox();
+            btnClearLog = new Button();
             rtbLog = new RichTextBox();
             grpFileDetails = new GroupBox();
             lblFileDetails = new Label();
@@ -51,7 +52,6 @@
             lstQuickAccess = new ListBox();
             grpOperations = new GroupBox();
             groupBox1 = new GroupBox();
-            btnClearLog = new Button();
             pbOperation = new ProgressBar();
             lblThreadInfo = new Label();
             btnDriveInfo = new Button();
@@ -183,6 +183,16 @@
             grpLog.TabStop = false;
             grpLog.Text = "Operations Log";
             // 
+            // btnClearLog
+            // 
+            btnClearLog.Location = new Point(403, -8);
+            btnClearLog.Name = "btnClearLog";
+            btnClearLog.Size = new Size(86, 26);
+            btnClearLog.TabIndex = 2;
+            btnClearLog.Text = "Clear Log";
+            btnClearLog.UseVisualStyleBackColor = true;
+            btnClearLog.Click += btnClearLog_Click;
+            // 
             // rtbLog
             // 
             rtbLog.Dock = DockStyle.Fill;
@@ -302,16 +312,6 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "Current Operation";
             // 
-            // btnClearLog
-            // 
-            btnClearLog.Location = new Point(403, -8);
-            btnClearLog.Name = "btnClearLog";
-            btnClearLog.Size = new Size(86, 26);
-            btnClearLog.TabIndex = 2;
-            btnClearLog.Text = "Clear Log";
-            btnClearLog.UseVisualStyleBackColor = true;
-            btnClearLog.Click += btnClearLog_Click;
-            // 
             // pbOperation
             // 
             pbOperation.Location = new Point(24, 52);
@@ -322,10 +322,9 @@
             // 
             // lblThreadInfo
             // 
-            lblThreadInfo.AutoSize = true;
-            lblThreadInfo.Location = new Point(24, 111);
+            lblThreadInfo.Location = new Point(9, 100);
             lblThreadInfo.Name = "lblThreadInfo";
-            lblThreadInfo.Size = new Size(104, 19);
+            lblThreadInfo.Size = new Size(220, 40);
             lblThreadInfo.TabIndex = 0;
             lblThreadInfo.Text = "Running in: Idle";
             // 
@@ -440,7 +439,6 @@
             grpQuickAccess.ResumeLayout(false);
             grpOperations.ResumeLayout(false);
             groupBox1.ResumeLayout(false);
-            groupBox1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
 
