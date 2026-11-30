@@ -174,6 +174,7 @@
             // grpLog
             // 
             grpLog.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            grpLog.Controls.Add(btnClearLog);
             grpLog.Controls.Add(rtbLog);
             grpLog.Location = new Point(247, 0);
             grpLog.Name = "grpLog";
@@ -292,7 +293,6 @@
             // 
             // groupBox1
             // 
-            groupBox1.Controls.Add(btnClearLog);
             groupBox1.Controls.Add(pbOperation);
             groupBox1.Controls.Add(lblThreadInfo);
             groupBox1.Location = new Point(6, 347);
@@ -304,7 +304,7 @@
             // 
             // btnClearLog
             // 
-            btnClearLog.Location = new Point(148, 153);
+            btnClearLog.Location = new Point(403, -8);
             btnClearLog.Name = "btnClearLog";
             btnClearLog.Size = new Size(86, 26);
             btnClearLog.TabIndex = 2;
