@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 
-namespace OS_project
+namespace File_Folder_Manager_Application.Forms
 {
     public partial class MainForm : Form
     {

@@ -8,6 +8,10 @@ namespace File_Folder_Manager_Application.Services
     {
         public string ReadFile(string path)
         {
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                throw new ArgumentException("Invalid file path.");
+            }
             if (!File.Exists(path))
             {
                 throw new FileNotFoundException("File not found!", path);
@@ -34,15 +38,18 @@ namespace File_Folder_Manager_Application.Services
         {
             Thread thread = new Thread(() =>
             {
+                string result;
                 try
                 {
-                    string result = ReadFile(path);
-                    onSuccess?.Invoke(result);
+                    result = ReadFile(path);
                 }
                 catch (Exception ex)
                 {
                     onError?.Invoke(ex);
+                    return;
                 }
+                onSuccess?.Invoke(result);
+
             });
 
             thread.IsBackground = true;
@@ -63,12 +70,14 @@ namespace File_Folder_Manager_Application.Services
                 try
                 {
                     WriteFile(path, content);
-                    onSuccess?.Invoke();
                 }
                 catch (Exception ex)
                 {
                     onError?.Invoke(ex);
+                    return;
                 }
+                onSuccess?.Invoke();
+
             });
 
             thread.IsBackground = true;

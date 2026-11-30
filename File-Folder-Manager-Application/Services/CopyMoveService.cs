@@ -11,62 +11,68 @@ namespace File_Folder_Manager_Application.Services
         private readonly OperationManager _manager;
         public CopyMoveService(OperationManager manager)
         {
-            _manager = manager;
+            _manager = manager ?? throw new ArgumentNullException(nameof(manager));
         }
         // Copy File Using Thread
-        public void CopyFileInBackground(string sourcePath, string destinationPath, Action onSuccess, Action<Exception> onError)
+        public Thread CopyFileInBackground(string sourcePath, string destinationPath, Action onSuccess, Action<Exception> onError)
         {
             Thread thread = new Thread(() =>
             {
                 int threadId = Thread.CurrentThread.ManagedThreadId;
-                _manager.AddLog(new OperationLogEntry("Copy", sourcePath, threadId, "started"));
+                _manager.AddLog(new OperationLogEntry("Copy", sourcePath, threadId, "Started"));
 
                 try
                 {
-                    File.Copy(sourcePath, destinationPath);
+                    File.Copy(sourcePath, destinationPath, true);
                     _manager.AddLog(new OperationLogEntry("Copy", sourcePath, threadId, "Completed"));
                     
-                    onSuccess?.Invoke();
                 }
                 catch (Exception ex) 
                 {
                     _manager.AddLog(new OperationLogEntry("Copy", sourcePath, threadId, "Failed: " + ex.Message));
 
                     onError?.Invoke(ex);
+                    return;
                 }
+                onSuccess?.Invoke();
+
             });
+
             thread.IsBackground = true;
             thread.Start();
+
+            return thread;
         }
-        public void MoveFileInBackground(string sourcePath, string destinationPath, Action onSuccess, Action<Exception> onError)
+        public Thread MoveFileInBackground(string sourcePath, string destinationPath, Action onSuccess, Action<Exception> onError)
         {
             Thread thread = new Thread(() =>
             {
                 int threadId = Thread.CurrentThread.ManagedThreadId;
 
-                _manager.AddLog(new OperationLogEntry(
-                    "Move", sourcePath, threadId, "Started"));
+                _manager.AddLog(new OperationLogEntry("Move", sourcePath, threadId, "Started"));
 
                 try
                 {
                     File.Move(sourcePath, destinationPath);
 
-                    _manager.AddLog(new OperationLogEntry(
-                        "Move", sourcePath, threadId, "Completed"));
+                    _manager.AddLog(new OperationLogEntry("Move", sourcePath, threadId, "Completed"));
 
-                    onSuccess?.Invoke();
                 }
                 catch (Exception ex)
                 {
-                    _manager.AddLog(new OperationLogEntry(
-                        "Move", sourcePath, threadId, "Failed: " + ex.Message));
+                    _manager.AddLog(new OperationLogEntry("Move", sourcePath, threadId, "Failed: " + ex.Message));
 
                     onError?.Invoke(ex);
+                    return;
                 }
+                onSuccess?.Invoke();
+
             });
 
             thread.IsBackground = true;
             thread.Start();
+
+            return thread;
         }
     }
 }

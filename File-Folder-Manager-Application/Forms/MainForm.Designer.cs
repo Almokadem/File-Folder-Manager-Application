@@ -1,4 +1,4 @@
-﻿namespace OS_project
+﻿namespace File_Folder_Manager_Application.Forms
 {
     partial class MainForm
     {
