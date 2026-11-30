@@ -11,7 +11,7 @@ using System.Windows.Forms;
 using System.Diagnostics;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 
-namespace OS_project
+namespace File_Folder_Manager_Application.Forms
 {
     public partial class MainForm : Form
     {
