@@ -89,7 +89,7 @@
             // 
             // btnSearch
             // 
-            btnSearch.Location = new Point(1076, 69);
+            btnSearch.Location = new Point(1062, 53);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(75, 26);
             btnSearch.TabIndex = 2;
@@ -99,7 +99,7 @@
             // 
             // btnBrowse
             // 
-            btnBrowse.Location = new Point(654, 68);
+            btnBrowse.Location = new Point(640, 52);
             btnBrowse.Name = "btnBrowse";
             btnBrowse.Size = new Size(86, 26);
             btnBrowse.TabIndex = 2;
@@ -109,14 +109,14 @@
             // 
             // txtSearch
             // 
-            txtSearch.Location = new Point(866, 69);
+            txtSearch.Location = new Point(852, 53);
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(189, 26);
             txtSearch.TabIndex = 1;
             // 
             // txtPath
             // 
-            txtPath.Location = new Point(161, 68);
+            txtPath.Location = new Point(147, 52);
             txtPath.Name = "txtPath";
             txtPath.Size = new Size(473, 26);
             txtPath.TabIndex = 1;
@@ -124,7 +124,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(804, 73);
+            label2.Location = new Point(790, 57);
             label2.Name = "label2";
             label2.Size = new Size(56, 19);
             label2.TabIndex = 0;
@@ -134,7 +134,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(111, 71);
+            label1.Location = new Point(97, 55);
             label1.Name = "label1";
             label1.Size = new Size(44, 19);
             label1.TabIndex = 0;
@@ -173,11 +173,11 @@
             // 
             // grpLog
             // 
+            grpLog.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             grpLog.Controls.Add(rtbLog);
-            grpLog.Dock = DockStyle.Fill;
-            grpLog.Location = new Point(250, 0);
+            grpLog.Location = new Point(247, 0);
             grpLog.Name = "grpLog";
-            grpLog.Size = new Size(492, 160);
+            grpLog.Size = new Size(495, 160);
             grpLog.TabIndex = 1;
             grpLog.TabStop = false;
             grpLog.Text = "Operations Log";
@@ -188,17 +188,17 @@
             rtbLog.Location = new Point(3, 22);
             rtbLog.Name = "rtbLog";
             rtbLog.ReadOnly = true;
-            rtbLog.Size = new Size(486, 135);
+            rtbLog.Size = new Size(489, 135);
             rtbLog.TabIndex = 0;
             rtbLog.Text = "";
             // 
             // grpFileDetails
             // 
+            grpFileDetails.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             grpFileDetails.Controls.Add(lblFileDetails);
-            grpFileDetails.Dock = DockStyle.Left;
             grpFileDetails.Location = new Point(0, 0);
             grpFileDetails.Name = "grpFileDetails";
-            grpFileDetails.Size = new Size(250, 160);
+            grpFileDetails.Size = new Size(247, 160);
             grpFileDetails.TabIndex = 0;
             grpFileDetails.TabStop = false;
             grpFileDetails.Text = "File Details";
@@ -215,13 +215,13 @@
             // 
             // lvFiles
             // 
+            lvFiles.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             lvFiles.Columns.AddRange(new ColumnHeader[] { columnHeader1, columnHeader2, columnHeader3, columnHeader4 });
-            lvFiles.Dock = DockStyle.Fill;
             lvFiles.FullRowSelect = true;
             lvFiles.GridLines = true;
             lvFiles.Location = new Point(180, 0);
             lvFiles.Name = "lvFiles";
-            lvFiles.Size = new Size(742, 571);
+            lvFiles.Size = new Size(742, 400);
             lvFiles.TabIndex = 2;
             lvFiles.UseCompatibleStateImageBehavior = false;
             lvFiles.View = View.Details;
