@@ -4,7 +4,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace OS_project
+namespace File_Folder_Manager_Application.Forms
+
 {
     internal static class Program
     {
