@@ -603,11 +603,11 @@ namespace File_Folder_Manager_Application.Forms
         private void button1_Click(object sender, EventArgs e)
         {
             string teamInfo = "فريق العمل :\n\n" +
-                  "1.\n" +
-                  "2.\n" +
-                  "3.\n" +
-                  "4.\n" +
-                  "5.\n";
+                  "1. عبدالرحمن محمد سليمان الشاعر\n" +
+                  "2. عماد الدين احمد احمد عنتر\n" +
+                  "3. عمار صالح محمود علي\n" +
+                  "4. عمرو محمد متولي عبدالعظيم\n" +
+                  "5. محمد ابراهيم محمد عبدالرازق\n";
 
             MessageBox.Show(teamInfo, "حول المشروع (About)", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }

@@ -31,10 +31,7 @@ namespace File_Folder_Manager_Application.Services
         }
         // Read File Using Thread
 
-        public Thread ReadFileInBackground(
-            string path,
-            Action<string> onSuccess,
-            Action<Exception> onError)
+        public Thread ReadFileInBackground(string path, Action<string> onSuccess, Action<Exception> onError)
         {
             Thread thread = new Thread(() =>
             {
@@ -59,11 +56,7 @@ namespace File_Folder_Manager_Application.Services
         }
 
         // Write File Using Thread
-        public Thread WriteFileInBackground(
-            string path,
-            string content,
-            Action onSuccess,
-            Action<Exception> onError)
+        public Thread WriteFileInBackground(string path, string content, Action onSuccess, Action<Exception> onError)
         {
             Thread thread = new Thread(() =>
             {
